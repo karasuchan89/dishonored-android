@@ -219,11 +219,11 @@ final class Launcher {
         f.requestFocus();
     }
 
-    static final String[] SETTING_KEYS = { "preset", "lang", "res", "driver", "fps", "touch", "log", "showfps", "camsens", "gyro", "stick", "rumble" };
+    static final String[] SETTING_KEYS = { "preset", "lang", "res", "driver", "fps", "touch", "log", "showfps", "camsens", "gyro", "stick", "rumble", "cpu" };
     static final int[] SETTING_LABELS = {
             R.string.set_preset, R.string.set_lang, R.string.set_res, R.string.set_driver,
             R.string.set_fps, R.string.set_touch, R.string.set_log, R.string.set_showfps,
-            R.string.set_camsens, R.string.set_gyro, R.string.set_stick, R.string.set_rumble
+            R.string.set_camsens, R.string.set_gyro, R.string.set_stick, R.string.set_rumble, R.string.set_cpu
     };
     static final String[] SETTING_VALS = {
             "battery|balanced|max|custom",
@@ -238,11 +238,12 @@ final class Launcher {
             "off|aim|always",
             "floating|fixed",
             "on|off",
+            "multi|single",
     };
     static final int[] SETTING_VAL_LABELS = {
             R.string.set_preset_vals, R.string.set_lang_vals, R.string.set_res_vals, R.string.set_driver_vals,
             R.string.set_fps_vals, R.string.set_touch_vals, R.string.set_log_vals, R.string.set_showfps_vals,
-            R.string.set_camsens_vals, R.string.set_gyro_vals, R.string.set_stick_vals, R.string.set_rumble_vals
+            R.string.set_camsens_vals, R.string.set_gyro_vals, R.string.set_stick_vals, R.string.set_rumble_vals, R.string.set_cpu_vals
     };
 
     private static String presetOf(SharedPreferences p) {

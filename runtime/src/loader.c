@@ -76,6 +76,8 @@ static void norm_dll(const char *dll, char *out, size_t cap) {
     for (; dll[i] && i + 1 < cap; i++) out[i] = (char)tolower((unsigned char)dll[i]);
     out[i] = 0;
     if (!strchr(out, '.') && i + 4 < cap) strcat(out, ".dll");
+    /* Some non-Steam copies of the game load the Steamworks stub under another file name. */
+    if (!strcmp(out, "common.dll") && cap > 14) strcpy(out, "steam_api.dll");
 }
 
 static void shims_init(void) {

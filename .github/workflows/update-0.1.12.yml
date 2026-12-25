@@ -1,0 +1,117 @@
+name: Update 0.1.12 - thread start fix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply source patches
+        run: |
+          set -euo pipefail
+          base64 --decode <<'P1' | gunzip > /tmp/p1.patch
+          H4sIAAAAAAACA81XbVPjNhD+nl+hetobexLbcd5zHJQcDS1tuGMIfZtOJ6PYcqIiy64lh1DS/96V
+          bUhwHAjQzjQfsL0vz660z0qLR30fmeaMSoRtzL04pJ6No8ieJpR51izGHiPWtRRo+qS6QrlHlqje
+          9fxmq29ZvXZ/2vYc5NTrnVarYprmM/iVarX6XIzjY2T2az1UVX/gIzdGdxV0/wM/Rl0sacjPPHSI
+          NHduRSwJLI+KecjDmHgxccMg0tY+AeVj7xqMG/21UOJ4RmQmb7Yr5r18QWIB4CehR0DjOFuaTzhQ
+          Gq1uOZZT1yrVHZ6NLc0jT2cjQQ5Z3CE8paeUSbBFVbDCcdBpmYse1tDfmWn+sG3E6LS4XkuESHcZ
+          wdyMwzBAccIlhXhVNMJ/3aLvz65QGCMWupghQZhvqt2XaPD5Ck0TDhUwKt4urojYtQNMuf0HXmDb
+          ndtqx+1iBvYIJ9ydk9hSZoVavwYi51zHIy3f7VpW22m0nJa/m3OvCrLNy1fBKO42nH7NcVA1f4LI
+          pxz222VYCHRvv0ln34rJnwkR8jR0E6EbBw+VzngnJFDdzWHGMqZ89tvvaDy8ujr79O3kh+GvYyDU
+          HdKimAgitRrSGOYz9QSBengxBfapNz9KBTJM3HlqGKZ2sKibXOXiQBCevs5u4zDVQvTrFC4JpowA
+          FQ8yWv/fElNWUZLmh7byo1xuJDcafByO0vTWdVC/S0uk67Ag4UmWd+2xUC2hIAKzgiRbWO0JbFhV
+          wSddezFYWIyV70htfSRtQec7VXBUm1bEUvtXXEu6letj679ALwihZjnjy+q2xaufBmWF06ZYwrF5
+          u5piqJBLvFWAlyvoJxkGWi3rzGYv60z1bOzTmSlw6PsrTIMVZjf4FvhXUPsshGz5bOXTJfG21CFf
+          AQCIH+2oFiRM0pUAP8XbJ5b/mLaw9pdQd7LATJTwt0wODmXijMmZ5mk6l3mnnC7NIixNImd3Hu5Z
+          ipdBKCaWQis6li485WSqeZ72/3bE7VbIEnkgRPYWQRWwJPfUyHoCZUX+7OvjOYYr6SImPokJkF+g
+          yAB6vPUuPweTgSvpgsrbN9znWzD5nd5vk3qv27SsbrPfnnbcN9/p24Fefa9vQ6kTpNNt1jqoqh5d
+          dX5EyRQG0fwA2XRBZCkJ9wR6ENAgYiQgHIbscRL72CXfhcyDweEEMzbF7vVmO+f1JXwhoM9hRD3j
+          ACd1w1LjaqocLmWMdQ1MtPuBQf1yl+xxiHjCGPoaaRp6j7QDDQbBVFNVHxte1Ef6F0pjuSGXsA6h
+          awdX55PzwS+T04vxoWYYiAPzFmRM5JAvdG2thFv3YQiC7HQgpS/yG90wDtYttSvIxeByMBoNRxMY
+          TyESevcObvbsYLRgLoJu0EsDqKveKEtsE1DNBPVHO5TPWpfEh+6ZX0JX6WKzIHl1dMMobJCEBALM
+          TnB0Ggl0hOoboc/xEoSPTZT/Hi0IWdjQ8pCT6RE7OwuEtQzYLuLudMjbyifNhtftWFaj0XM7dWeP
+          ttoN+UQD7XZK/4Vr11rwP1wb+uX4ONvID5kN7FpADjWBF3DjAIhUbacdaV85X3poHFHC4JTjnvkN
+          lIYSjm4ogbLAzs7AljAmLe1DHu5oN7BqqSSa+JiyFH1MFYESsPLJnAGUO2d4Rvh7BHHFPoh5qmvI
+          n+8TS9PaA7paAp0d+oB2cvGjeR56yX4O6S0BXudkHl+TmCMdonJIw1gNKc8k13CQAUGnhBmb6/ug
+          KhcmMVwTRy/i58vIWcLMeq/Za3SAmU69R3y/+SJmvpyW25zsppzs7s/Jy/wVpeRUahjLGBGvouDH
+          9Btl32/gXZ7ULqDnWIaC0CMvIlk6rJquiqn7WEgjH1xzkZvzjJHdPPsH0i5zd4MSAAA=
+          P1
+          base64 --decode <<'P2' | gunzip > /tmp/p2.patch
+          H4sIAAAAAAACA41VbW/bNhD+rl9xcNFCsizZkp3EmbeuRtIiGdwWaAxs3ReBEimbM0UaFBU3Dfrf
+          d9RLbCfpMn8Qpbvnjvfy3JnyPIcgWHEDZEgk1YrTIdluh2nFBQ1XmlDBwo0pIf1PtcMlZd9genKe
+          ntAoDMfjKMrHZxCNRqeTiRMEwQv+Hd/3X7rj3TsIzgdT8O0DP1ow3DvQ/dBO8IwYruQ1hd+gl63D
+          raiKkPJyraTSjGqWqWLb29sUXN7QDYLj873QEL1ippGPT5ygk98yXaLzC0UZaqL4ieYTKaymNwqj
+          MIp6jv8Ty/ETzZFlfBCgxCjugaT8AxcGseAjiujidBLcTkkPfjTQ9hgOQfD0cb5hqcDNBCMy0EoV
+          oCtpON7nw4J8v4M/rpegNAiVEQElE3lgq29g/nkJaSWxA55DD7nS2g9LnQ3NWjNCwwz795y45caE
+          jSmJz8PwdBzn0dn4mBvPGjaceFZluRBNosEp+PaIR5YQpcHOZ3BrSdEgk5xLrIRriqQRQN8MoOLS
+          jOPEQIbN8Cx/2DcsrASUA0ILkq25ZMmaCepab97sMWRLNBGCieQfbhImSSrYHur4wz7MQbId/InJ
+          q13ZhoMiRksgUKiCoaOU5dgi4DhfOdelQe+l0VVm+WtbVIawXDPI0NZwueq8VCWzHolBDvWh7qNR
+          0KRaO1M7CalSmw1jW2vnsnAVYnmUbrywztNWYT5M1yIbbiu2DwzTgJIZ88L6miuGkZJDVEakLbk2
+          oPlqjazYkbsBING4hKIShgeZza6wjEfS7IgNLdWc5eKuyTeE/tDxD9tW+0soE+SuKSd2px6UFmTL
+          X5Q4JkE0axQ8Bxclv8LoAWt/mcJSQrYmGvp2rHCambx1e8uPyfLqy/v5ZXKznH9ZJpfvF/Ovyceb
+          njfbG9c3uAzevEFjD37HUiju4tsvMD2AHV5dm4yeKt9CPOrU+NYCfhzG7mFDBXbKdbGxGDctE+Oh
+          Qd+OyKiygSHeOaJ3v+V3Qbh0GwluLK/bhYd8x4tRNXtQdOzGYd+46LwepZPp4AxH6SzG49EkvXBV
+          d50oE1weIiXZpnRjb2ZXUR8uF4uu3vPlcn5xZTv+YIfNuP704bPbW1UMu9WG/LpqaFAz8PVo+pdr
+          H15vACZ4azitzxpRv9lRLOzYveI5ZTnML5LF/O+vCe60/Xa2lf7Z2HreYVkq2RXG/5/G98+aH1EZ
+          P3E9v2ISl+g+/az5L0BrW7mkLoK7zy06Tq/mDTBRMiz9vzO2IrW5BwAA
+          P2
+          if git apply --reverse --check /tmp/p2.patch 2>/dev/null; then
+            echo "Already applied."
+          else
+            if ! git apply --reverse --check /tmp/p1.patch 2>/dev/null; then
+              git apply --check /tmp/p1.patch
+              git apply /tmp/p1.patch
+            fi
+            git apply --check /tmp/p2.patch
+            git apply /tmp/p2.patch
+          fi
+
+      - name: Run clean-tree audit
+        run: python3 tools/audit_clean_tree.py
+
+      - name: Free runner disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost
+
+      - name: Restore persistent signing key
+        env:
+          DISHONORED_KEYSTORE_BASE64: ${{ secrets.DISHONORED_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$DISHONORED_KEYSTORE_BASE64" ]; then
+            echo "Missing repository secret: DISHONORED_KEYSTORE_BASE64"
+            exit 1
+          fi
+          mkdir -p work
+          printf '%s' "$DISHONORED_KEYSTORE_BASE64" | base64 --decode > work/release.keystore
+          keytool -list -keystore work/release.keystore -storepass dishonored -alias dishonored >/dev/null
+
+      - name: Build APK
+        run: |
+          chmod +x build.sh tools/build_lazy_all.sh tools/build_all.sh tools/fetch_deps.sh
+          ./build.sh --lazy
+          cat out/SHA256SUMS.txt
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dishonored-0.1.12
+          path: |
+            out/*.apk
+            out/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Save source changes to the repository
+        run: |
+          git add -u
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "0.1.12: thread start fix"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

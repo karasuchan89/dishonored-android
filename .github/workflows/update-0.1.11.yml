@@ -1,0 +1,145 @@
+name: Update 0.1.11 - single-core mode
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply source patches
+        run: |
+          set -euo pipefail
+          base64 --decode <<'P1' | gunzip > /tmp/p1.patch
+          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
+          P1
+          base64 --decode <<'P2' | gunzip > /tmp/p2.patch
+          H4sIAAAAAAACA4VT226cMBB95yumPCSwLAYa9qY0VapKlVJV7UPyVlUrg82uFWMj2+Sq/nvHC5tL
+          kzY8AJ4558wwc2CiaSBNN8IBzahiRguW0a7Lql5IRjaGMsnJpbNQ/TcdCMX4DeSLasbLnJB8wZqj
+          cgVFns/LMkjT9A39IEmSt2qcnkK6mi4h8Tc8jGC4D2B/IU+Kmjqh1RmDEwjrLelk3xIm7FYrbTgz
+          vNZtFz5yWqHO2SWC368eg46aDXdD/GgWpPv4FTcWxT9rxjFT5C8y32nrM2FOCrIKg+QfxOJF5imx
+          yJ/0p7CJe6CV+CKkQywkiKKmnZfp1ZKG8HuAjo8sAymqvz+XWA1RLTlVqdG6BdMrJ7BeAt/o3S18
+          PbsAbUDqmkqwXDapH76DTz8uoOoVLiAO2FOrjPzMmjqTmjJuSI3rey08WmM5Y7OiKglZsKMlKxfP
+          rfEqcbDEqylvhcV8OocE7zszWIdbr+HKGwI/vF0zKaNaK+ug3lIDEzxPx1fduylYccfXmKRdvHdQ
+          gzOIjgGRP8UvODgAgQMq4IMHHYNIkhiQ6nMnOE2Uip2W+pqbKOqVFRvF2a5CPCjEx4PsAycfA6KB
+          6J11pt6aaNfLITmM9/XKoV4MHkDdAAgJSoYouHNNNoFzjdtTWqXnjtMWat0JbkE34LYcNt5Kfla7
+          0w5xrc2lRcm+AtwnN/jzaEwaaIREISQQmGSD/EN7bTdWRwu1Wg09+D6xP/gIRTk02d2OMOsrrWkn
+          9t16UwbPVmO3orVroYSL/NmP/g/KUlWChAQAAA==
+          P2
+          base64 --decode <<'P3' | gunzip > /tmp/p3.patch
+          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
+          P3
+          if git apply --reverse --check /tmp/p3.patch 2>/dev/null; then
+            echo "Already applied."
+          else
+            if ! git apply --reverse --check /tmp/p2.patch 2>/dev/null; then
+              if ! git apply --reverse --check /tmp/p1.patch 2>/dev/null; then
+                git apply --check /tmp/p1.patch
+                git apply /tmp/p1.patch
+              fi
+              git apply --check /tmp/p2.patch
+              git apply /tmp/p2.patch
+            fi
+            git apply --check /tmp/p3.patch
+            git apply /tmp/p3.patch
+          fi
+
+      - name: Run clean-tree audit
+        run: python3 tools/audit_clean_tree.py
+
+      - name: Free runner disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost
+
+      - name: Restore persistent signing key
+        env:
+          DISHONORED_KEYSTORE_BASE64: ${{ secrets.DISHONORED_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$DISHONORED_KEYSTORE_BASE64" ]; then
+            echo "Missing repository secret: DISHONORED_KEYSTORE_BASE64"
+            exit 1
+          fi
+          mkdir -p work
+          printf '%s' "$DISHONORED_KEYSTORE_BASE64" | base64 --decode > work/release.keystore
+          keytool -list -keystore work/release.keystore -storepass dishonored -alias dishonored >/dev/null
+
+      - name: Build APK
+        run: |
+          chmod +x build.sh tools/build_lazy_all.sh tools/build_all.sh tools/fetch_deps.sh
+          ./build.sh --lazy
+          cat out/SHA256SUMS.txt
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dishonored-0.1.11
+          path: |
+            out/*.apk
+            out/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Save source changes to the repository
+        run: |
+          git add -u
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "0.1.11: single-core mode"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

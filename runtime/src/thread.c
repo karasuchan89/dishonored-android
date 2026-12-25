@@ -141,6 +141,20 @@ static void thread_finish(tm_thread *t, uint32_t code) {
 extern int tm_machine_held(void);
 extern int tm_parallel_jit_enabled(void);
 
+/* A new Windows thread needs a moment before its first instruction runs. The creating thread uses that
+ * time to finish its own bookkeeping (e.g. storing the thread pointer the new thread reads at once).
+ * Here a new thread can start right away, so in multi-core mode it waits briefly first. */
+static void start_delay(void) {
+    static int ms = -1;
+    if (ms < 0) {
+        const char *e = getenv("TM_THREAD_START_DELAY_MS");
+        ms = (e && *e) ? atoi(e) : 8;
+        if (ms < 0) ms = 0;
+        if (ms > 200) ms = 200;
+    }
+    if (ms) usleep((useconds_t)ms * 1000u);
+}
+
 static void *thread_main(void *arg) {
     tm_thread *t = arg;
     tm_machine_lock();
@@ -158,7 +172,7 @@ static void *thread_main(void *arg) {
         tm_tls_callbacks(2);   /* DLL_THREAD_ATTACH */
         TM_INFO("guest thread %u starts at %08X(%08X)", t->tid, t->start, t->param);
 #ifdef AC_LAZY_JIT
-        if (tm_parallel_jit_enabled()) tm_machine_unlock();
+        if (tm_parallel_jit_enabled()) { tm_machine_unlock(); start_delay(); }
 #endif
         code = tm_call_guest(t->start, 1, t->param);
     } else {

@@ -152,6 +152,8 @@ static void start_delay(void) {
         if (ms < 0) ms = 0;
         if (ms > 200) ms = 200;
     }
+    static int logged;
+    if (!logged) { logged = 1; TM_INFO("new threads wait %d ms before their first instruction", ms); }
     if (ms) usleep((useconds_t)ms * 1000u);
 }
 

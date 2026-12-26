@@ -674,6 +674,7 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback {
         envs = envs == null ? "" : ";" + envs + ";";
         if (!envs.contains(";TM_MAX_FPS=")) nativeSetEnv("TM_MAX_FPS", Launcher.get(prefs, "fps"));
         if (!envs.contains(";TM_PARALLEL_JIT=") && "single".equals(Launcher.get(prefs, "cpu"))) nativeSetEnv("TM_PARALLEL_JIT", "0");
+        if (!envs.contains(";TM_THREAD_START_DELAY_MS=") && "safe".equals(Launcher.get(prefs, "cpu"))) nativeSetEnv("TM_THREAD_START_DELAY_MS", "120");
         requestRefreshRate(surfaceHolderSurface());
         if (thermalCapFps > 0) nativeSetMaxFps(thermalCapFps);
 

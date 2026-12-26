@@ -99,6 +99,17 @@ void tm_dump_state(const char *why) {
     TM_ERR("eax=%08X ebx=%08X ecx=%08X edx=%08X esi=%08X edi=%08X ebp=%08X esp=%08X fs=%08X",
            g_eax, g_ebx, g_ecx, g_edx, g_esi, g_edi, g_ebp, g_esp, g_fs_base);
     TM_ERR("current function %08X, icalls %u", g_cur_func, g_icall_count);
+    if (g_cur_func >= 0x10000u && g_cur_func < 0xF0000000u - 256u) {
+        char cl[256];
+        for (int row = 0; row < 6; row++) {
+            int cn = 0;
+            for (int i = 0; i < 8; i++) {
+                uint32_t w = rd32(g_cur_func + 32u * row + 4u * i);
+                cn += snprintf(cl + cn, sizeof cl - cn, " %02X %02X %02X %02X", w & 255, (w >> 8) & 255, (w >> 16) & 255, w >> 24);
+            }
+            TM_ERR("code %08X:%s", g_cur_func + 32u * row, cl);
+        }
+    }
     char line[1024]; int n = 0;
     uint32_t idx = g_icall_trace_idx;
     int shown = 0;

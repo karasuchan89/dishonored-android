@@ -98,5 +98,5 @@
     <string name="saves_backup_failed">"Backup failed: %1$s"</string>
     <string name="saves_restore_failed">"Restore failed: %1$s"</string>
     <string name="set_cpu">"CPU mode"</string>
-    <string name="set_cpu_vals">"multi-core (fast)|single-core (compatible)"</string>
+    <string name="set_cpu_vals">"multi-core (fast)|multi-core (safe start)|single-core (compatible)"</string>
 </resources>

@@ -238,7 +238,7 @@ final class Launcher {
             "off|aim|always",
             "floating|fixed",
             "on|off",
-            "multi|single",
+            "multi|safe|single",
     };
     static final int[] SETTING_VAL_LABELS = {
             R.string.set_preset_vals, R.string.set_lang_vals, R.string.set_res_vals, R.string.set_driver_vals,

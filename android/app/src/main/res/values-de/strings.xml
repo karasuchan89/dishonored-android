@@ -96,5 +96,5 @@
     <string name="saves_backup_failed">"Sicherung fehlgeschlagen: %1$s"</string>
     <string name="saves_restore_failed">"Wiederherstellung fehlgeschlagen: %1$s"</string>
     <string name="set_cpu">"CPU-Modus"</string>
-    <string name="set_cpu_vals">"Mehrkern (schnell)|Einkern (kompatibel)"</string>
+    <string name="set_cpu_vals">"Mehrkern (schnell)|Mehrkern (sicherer Start)|Einkern (kompatibel)"</string>
 </resources>

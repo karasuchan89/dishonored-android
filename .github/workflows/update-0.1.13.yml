@@ -1,0 +1,123 @@
+name: Update 0.1.13 - safe start mode
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply source patches
+        run: |
+          set -euo pipefail
+          base64 --decode <<'P1' | gunzip > /tmp/p1.patch
+          H4sIAAAAAAACA41VbW/bNhD+rl9xcNFCsizZkp3EmbeuRtIiGdwWaAxs3ReBEimbM0UaFBU3Dfrf
+          d9RLbCfpMn8Qpbvnjvfy3JnyPIcgWHEDZEgk1YrTIdluh2nFBQ1XmlDBwo0pIf1PtcMlZd9genKe
+          ntAoDMfjKMrHZxCNRqeTiRMEwQv+Hd/3X7rj3TsIzgdT8O0DP1ow3DvQ/dBO8IwYruQ1hd+gl63D
+          raiKkPJyraTSjGqWqWLb29sUXN7QDYLj873QEL1ippGPT5ygk98yXaLzC0UZaqL4ieYTKaymNwqj
+          MIp6jv8Ty/ETzZFlfBCgxCjugaT8AxcGseAjiujidBLcTkkPfjTQ9hgOQfD0cb5hqcDNBCMy0EoV
+          oCtpON7nw4J8v4M/rpegNAiVEQElE3lgq29g/nkJaSWxA55DD7nS2g9LnQ3NWjNCwwz795y45caE
+          jSmJz8PwdBzn0dn4mBvPGjaceFZluRBNosEp+PaIR5YQpcHOZ3BrSdEgk5xLrIRriqQRQN8MoOLS
+          jOPEQIbN8Cx/2DcsrASUA0ILkq25ZMmaCepab97sMWRLNBGCieQfbhImSSrYHur4wz7MQbId/InJ
+          q13ZhoMiRksgUKiCoaOU5dgi4DhfOdelQe+l0VVm+WtbVIawXDPI0NZwueq8VCWzHolBDvWh7qNR
+          0KRaO1M7CalSmw1jW2vnsnAVYnmUbrywztNWYT5M1yIbbiu2DwzTgJIZ88L6miuGkZJDVEakLbk2
+          oPlqjazYkbsBING4hKIShgeZza6wjEfS7IgNLdWc5eKuyTeE/tDxD9tW+0soE+SuKSd2px6UFmTL
+          X5Q4JkE0axQ8Bxclv8LoAWt/mcJSQrYmGvp2rHCambx1e8uPyfLqy/v5ZXKznH9ZJpfvF/Ovyceb
+          njfbG9c3uAzevEFjD37HUiju4tsvMD2AHV5dm4yeKt9CPOrU+NYCfhzG7mFDBXbKdbGxGDctE+Oh
+          Qd+OyKiygSHeOaJ3v+V3Qbh0GwluLK/bhYd8x4tRNXtQdOzGYd+46LwepZPp4AxH6SzG49EkvXBV
+          d50oE1weIiXZpnRjb2ZXUR8uF4uu3vPlcn5xZTv+YIfNuP704bPbW1UMu9WG/LpqaFAz8PVo+pdr
+          H15vACZ4azitzxpRv9lRLOzYveI5ZTnML5LF/O+vCe60/Xa2lf7Z2HreYVkq2RXG/5/G98+aH1EZ
+          P3E9v2ISl+g+/az5L0BrW7mkLoK7zy06Tq/mDTBRMiz9vzO2IrW5BwAA
+          P1
+          base64 --decode <<'P2' | gunzip > /tmp/p2.patch
+          H4sIAAAAAAACA6VYbXPaSBL+zq/oVZ1TIgIhCQw42L6wWfs2VzibAt9drlIp1UgawaxHI51Gwvau
+          979fj16wMJDEDh80o35XzzM9PQQsDKHbXbIMSI+III1Z0CNJ0vNyxgNzmZKAU/Mmk+B9ld1iIqB3
+          0O/bdtgfmableGTsB2Bb1nAwaHW73W/YbxmG8S0fb99C96QzBkM98KUShj9bUP9QjzOfZCwW7wM4
+          A81fmQnPIzNgchWLOKVBSv04SrRHnYiJRXCDws7JIzEj6ZJmJb1/3OrW9DVNJRp/FwcUOXZ/h/OB
+          RIqjWaZt2o7WMg5oDnY4W5r9RoACo/gTiMcuGc9QFgyUImk0HHTXY6LBX6VoNfR6wJn39HtNGYPu
+          c0pEN43jCNJcZAz9GTAjf9zDP99fQ5wCj33CQVIedlX2M5j+dg1eLnAF2q3gEFZk6vciwkTvd7Im
+          PX/VUxnvPY2gNyO58Fc0NZXYk7V+iYkKc8e2M7AHoWkOAse2R6PDmHuRk11cvsiMwq7TH3dGYJQD
+          EkImMNs+J1JCLd0Es/ppcRg+EBY9EH5L7qXWecIOeYxoF8uHkN3RYIcdiwc0gOTuFjnKecYeJOpx
+          ikxjH5OE9FGiBNikHGWGLv0qfCayz19gcXF9/f7DP9x/T2fubPrzxWyBSH7yKXNTZikaNCXN3CSl
+          algTLjvbHE7Ech8dFfaRg5Th/ik5PwzRKxSZ+hlbs+z+B2C6Y6aC6qh/cuwNfdMceuPRCaU/DNVd
+          Ry+G664pBdnhaNAZgqGGArJJ7mF9rTDbVAF6l1ERSNgQWJRwGlGBZ8ciT0Pi019jHuB+eEc494h/
+          08QHFWuJiCmHMxA55/B30DR4A9pEwypVcAz1MnnUYiHoPymO6cciw2ikrk2ur9yr6Sf38uPiTGu3
+          QSBW13RBswux1rVHptbZ7DkTK72OgAwRW1qYSFT7Dicfp/PpbHYxc7F2oid49Qq0ar+Y9H854lHf
+          68BPcnSwJ7CmQYxOszQMw/hWGNe/zi+mv7iL6+n82v3lYjb9r3u12MSDm/iF0ey1q8KynSKwTX5S
+          NE9lNqch7tDVnGRUl831rhZf30lqhrFEhL8jyWUi4RysRhRX5A6J2yJK/zt2OEbRw2qAMXUD2isr
+          hTTvIn5oXxxUqHat44z9oWWbZtg/CSxqfceuPWzyK/vzsFLR+Aw7x9j5qOfbt2UiT0sZzFpEz3Ct
+          11gh1cbKEzckjONxcK4tmFryHKVCuuJLKv0VJ0sq3sCR/TepnVZ+zg9bxLAyrBOPJv/DKC4rWpUZ
+          5fyFprFyK+ida+8+/qt7FQd5U6F7UKGo86h1RVfpDU0F6OhVYBjthwsmSsoNljPEkUd5u2HTeInN
+          BqnII57PC+wMs296g1O1nHGe+lSePwu0z0PsHrja1piGYd80g4Datk2eBdfnY3UXqOMCqONnAvXn
+          4h3K9x9A57wkPMdQE4sQYX/+LCgW7VLXVz71kEjERnkKVCS/wgd20M9C467ZJkUVdtWHpd/n7itw
+          rC4CxdIqE6aPa75LrMAVDm3L87HZHpETyxr3t8G1R63E0B5GAZUT1Vzg0y6ai7W6zGWRG+RR4qom
+          k+LnCJmBvyIpvL5d3bfrngEPqIv5XNcouTs7ssafgHr1xK8nQT2RrKbUEy+pWdUklMX4pH9eumi/
+          owavHPxyCMpBsvKtHLykJBZDqAAuaX3k1eH6eZpiRwQhnsTqjgrKaQfwxsq5hKNcU7oo5CoBNS84
+          rh9j/upmQB2dj0JwfgbWHa6CZeXqyG9wTpFxaZW/HLrgHA9zlcBNS1Gk1eefkfGl0WmEeBHUsa2H
+          NL7FnsyaFJNTGBYTw9iyUUSEsr4oRLcZG0ustMPQyhiHPTbUL0fRvuNmoNymQd9pfqcBfSeH10Us
+          BgzUlLUnu0YwELweS5Eg8rMQr7wo7YsOSPYHjUP8XMyEetcw986nJw/M/y28wkwdd0C/hfNzGLe3
+          3+3hhlC8O4OnQfy1/bpZenXvV8v95khuLXPzyzoYX9NeZau62RfrxZmgn23LGXyZFImv8r6dQBbc
+          IbmGT5Zi/+UirRJTatj931aqB8tBtkopCXYKQk2uSsKw74T2CM8bQhy7PxgfLgkbxd2isGGpsmAf
+          O6ouqKH4n6e6bxbloah5bkA5udcVod28RaitEUkF/DZEspGYBhOXzKrZOJu0momuPKkE8Xi5pEFj
+          z/1UUtBhxVP/4kzU+r7/cPmbrgl6C+VnSLglmMyjQHnxaKgKM3ayLMUrMzZNaB7rcl4UAERChI1t
+          vcJljG3IJac00fVc4uUMb1Vu1kZTr1VqrVwVFZRv/R89aEUBvBMAAA==
+          P2
+          if git apply --reverse --check /tmp/p2.patch 2>/dev/null; then
+            echo "Already applied."
+          else
+            if ! git apply --reverse --check /tmp/p1.patch 2>/dev/null; then
+              git apply --check /tmp/p1.patch
+              git apply /tmp/p1.patch
+            fi
+            git apply --check /tmp/p2.patch
+            git apply /tmp/p2.patch
+          fi
+
+      - name: Run clean-tree audit
+        run: python3 tools/audit_clean_tree.py
+
+      - name: Free runner disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost
+
+      - name: Restore persistent signing key
+        env:
+          DISHONORED_KEYSTORE_BASE64: ${{ secrets.DISHONORED_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$DISHONORED_KEYSTORE_BASE64" ]; then
+            echo "Missing repository secret: DISHONORED_KEYSTORE_BASE64"
+            exit 1
+          fi
+          mkdir -p work
+          printf '%s' "$DISHONORED_KEYSTORE_BASE64" | base64 --decode > work/release.keystore
+          keytool -list -keystore work/release.keystore -storepass dishonored -alias dishonored >/dev/null
+
+      - name: Build APK
+        run: |
+          chmod +x build.sh tools/build_lazy_all.sh tools/build_all.sh tools/fetch_deps.sh
+          ./build.sh --lazy
+          cat out/SHA256SUMS.txt
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dishonored-0.1.13
+          path: |
+            out/*.apk
+            out/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Save source changes to the repository
+        run: |
+          git add -u
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "0.1.13: safe start mode"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
